@@ -1,0 +1,780 @@
+﻿<!DOCTYPE html>
+
+<html lang="tr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodi - Dijital Denge ve Farkındalık Ekosistemi</title>
+    <style>
+
+        /* LUXURY & MINIMALIST RESETS */
+                * {
+                        box-sizing: border-box;
+                        margin: 0;
+                        padding: 0;
+
+        }
+
+                html {
+                        scroll-behavior: smooth;
+
+        }
+
+                body {
+                        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                        background-color: #f8fafc;
+                        color: #1e293b;
+                        line-height: 1.8;
+                        overflow-x: hidden;
+
+        }
+
+
+        /* PALETTE CONCEPT: Beyaz, Mavi, Koyu Lacivert & Gold Accent */
+                :root {
+                        --bg-white: #ffffff;
+                        --bg-light: #f8fafc;
+                        --primary-blue: #2563eb;
+                        --accent-blue: #3b82f6;
+                        --dark-navy: #0f172a;
+                        --luxury-gold: #c5a880;
+                        --luxury-gold-light: #f5f1ea;
+                        --text-dark: #1e293b;
+                        --text-muted: #64748b;
+                        --text-light: #f1f5f9;
+
+        }
+
+
+        /* NAVIGATION BAR */
+                header {
+                        background-color: rgba(15, 23, 42, 0.95);
+                        backdrop-filter: blur(10px);
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        z-index: 1000;
+                        border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+                        padding: 15px 5%;
+
+        }
+
+                .nav-container {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        max-width: 1200px;
+                        margin: 0 auto;
+
+        }
+
+                .logo-placeholder {
+                        color: var(--luxury-gold);
+                        font-size: 14px;
+                        font-weight: 700;
+                        letter-spacing: 3px;
+                        text-transform: uppercase;
+
+        }
+
+                .logo-img {
+                        max-width: 100%;
+                        max-height: 40px;
+                        width: auto;
+                        height: auto;
+                        object-fit: contain;
+                        display: block;
+                        border-radius: 3px;
+
+        }
+
+                .nav-menu {
+                        display: flex;
+                        list-style: none;
+                        gap: 30px;
+
+        }
+
+                    .nav-menu a {
+                            color: var(--text-light);
+                            font-size: 14px;
+                            font-weight: 500;
+                            letter-spacing: 1px;
+                            transition: color 0.3s ease;
+                            text-transform: uppercase;
+                            text-decoration: none;
+
+        }
+
+                        .nav-menu a:hover {
+                                color: var(--luxury-gold);
+
+        }
+
+
+        /* HERO SECTION */
+                .hero-section {
+                        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+                        padding: 180px 5% 100px 5%;
+                        color: var(--text-light);
+                        text-align: center;
+                        position: relative;
+                        border-bottom: 2px solid var(--luxury-gold);
+
+        }
+
+                .hero-container {
+                        max-width: 900px;
+                        margin: 0 auto;
+
+        }
+
+                .badge {
+                        display: inline-block;
+                        padding: 6px 16px;
+                        background-color: rgba(197, 168, 128, 0.15);
+                        border: 1px solid var(--luxury-gold);
+                        color: var(--luxury-gold);
+                        font-size: 12px;
+                        font-weight: 600;
+                        letter-spacing: 2px;
+                        text-transform: uppercase;
+                        border-radius: 50px;
+                        margin-bottom: 25px;
+
+        }
+
+                .hero-section h1 {
+                        font-size: 42px;
+                        font-weight: 700;
+                        line-height: 1.3;
+                        margin-bottom: 30px;
+                        letter-spacing: -0.5px;
+                        color: var(--bg-white);
+
+        }
+
+                .hero-section p {
+                        font-size: 18px;
+                        color: #cbd5e1;
+                        margin-bottom: 40px;
+                        font-weight: 300;
+
+        }
+
+
+        /* SECTIONS GENERAL */
+                section {
+                        padding: 100px 5%;
+                        max-width: 1300px;
+                        margin: 0 auto;
+
+        }
+
+                .section-bg-alt {
+                        background-color: var(--bg-white);
+                        max-width: 100%;
+                        border-top: 1px solid #e2e8f0;
+                        border-bottom: 1px solid #e2e8f0;
+
+        }
+
+                    .section-bg-alt > .container {
+                            max-width: 1200px;
+                            margin: 0 auto;
+                            padding: 0 5%;
+
+        }
+
+                .section-title {
+                        text-align: center;
+                        margin-bottom: 60px;
+                        position: relative;
+
+        }
+
+                    .section-title h2 {
+                            font-size: 32px;
+                            font-weight: 700;
+                            color: var(--dark-navy);
+                            letter-spacing: 1px;
+                            text-transform: uppercase;
+                            margin-bottom: 15px;
+
+        }
+
+                    .section-title::after {
+                            content: '';
+                            display: block;
+                            width: 60px;
+                            height: 3px;
+                            background-color: var(--luxury-gold);
+                            margin: 0 auto;
+
+        }
+
+
+        /* PREMIUM & MODERN GÖRSEL ÇERÇEVELERİ */
+                .image-frame {
+                        margin: 30px 0;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+                        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+                        display: block;
+                        width: 100%;
+
+        }
+
+                    .image-frame:hover {
+                            transform: translateY(-6px);
+                            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12);
+
+        }
+
+                    .image-frame img {
+                            width: 100%;
+                            height: auto;
+                            max-height: 480px;
+                            object-fit: cover;
+                            display: block;
+                            border-radius: 16px;
+
+        }
+
+                .image-frame-dark {
+                        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+                        border: 1px solid rgba(197, 168, 128, 0.2);
+
+        }
+
+
+        /* RESPONSIVE LAYOUT */
+                .grid-2 {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 50px;
+                        align-items: center;
+
+        }
+
+                @media (max-width: 768px) {
+                        .grid-2, .grid-3, .grid-4 {
+                                grid-template-columns: 1fr !important;
+
+            }
+
+                        .hero-section h1 {
+                                font-size: 32px;
+
+            }
+
+                        .creators-list {
+                                flex-direction: column;
+                                gap: 15px !important;
+
+            }
+
+                        .creator-card {
+                                border-left: none !important;
+                                border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+                                padding-bottom: 15px;
+
+            }
+
+                            .creator-card:last-child {
+                                    border-bottom: none;
+
+            }
+
+
+        }
+
+                .grid-3 {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 30px;
+
+        }
+
+                .grid-4 {
+                        display: grid;
+                        grid-template-columns: repeat(4, 1fr);
+                        gap: 25px;
+
+        }
+
+
+        /* ELEGANT CARDS */
+                .luxury-card {
+                        background: var(--bg-white);
+                        border: 1px solid #e2e8f0;
+                        border-top: 4px solid var(--primary-blue);
+                        padding: 35px 30px;
+                        border-radius: 8px;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+                        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        }
+
+                    .luxury-card:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+                            border-top-color: var(--luxury-gold);
+
+        }
+
+                    .luxury-card h3 {
+                            font-size: 20px;
+                            color: var(--dark-navy);
+                            margin-bottom: 15px;
+                            font-weight: 600;
+
+        }
+
+                    .luxury-card p {
+                            font-size: 15px;
+                            color: var(--text-muted);
+                            line-height: 1.7;
+
+        }
+
+
+        /* MISSION SECTION SPECIFIC */
+                .mission-box {
+                        background-color: var(--dark-navy);
+                        color: var(--text-light);
+                        padding: 60px;
+                        border-radius: 16px;
+                        border: 1px solid var(--luxury-gold);
+                        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
+        }
+
+                    .mission-box h3 {
+                            color: var(--luxury-gold);
+                            font-size: 24px;
+                            margin-bottom: 25px;
+                            font-weight: 600;
+                            letter-spacing: 0.5px;
+
+        }
+
+                .mission-list {
+                        list-style: none;
+                        margin: 30px 0;
+
+        }
+
+                    .mission-list li {
+                            position: relative;
+                            padding-left: 30px;
+                            margin-bottom: 15px;
+                            font-size: 16px;
+                            color: #cbd5e1;
+
+        }
+
+                        .mission-list li::before {
+                                content: "•";
+                                color: var(--luxury-gold);
+                                font-size: 24px;
+                                position: absolute;
+                                left: 10px;
+                                top: -2px;
+
+        }
+
+                .mission-highlight {
+                        border-top: 1px solid rgba(197, 168, 128, 0.3);
+                        padding-top: 25px;
+                        margin-top: 25px;
+                        font-style: italic;
+                        color: var(--bg-white);
+                        font-weight: 400;
+                        font-size: 17px;
+                        text-align: center;
+
+        }
+
+
+        /* LISTS & TEXT BLOCKS */
+                .luxury-list {
+                        list-style: none;
+                        margin-top: 20px;
+
+        }
+
+                    .luxury-list li {
+                            margin-bottom: 12px;
+                            padding-left: 25px;
+                            position: relative;
+                            font-size: 15px;
+
+        }
+
+                        .luxury-list li::before {
+                                content: "✓";
+                                color: var(--primary-blue);
+                                position: absolute;
+                                left: 0;
+                                font-weight: bold;
+
+        }
+
+
+        /* FOOTER & SOCIAL CONNECTS */
+                footer {
+                        background-color: var(--dark-navy);
+                        color: var(--text-light);
+                        padding: 80px 5% 40px 5%;
+                        border-top: 4px solid var(--luxury-gold);
+                        text-align: center;
+
+        }
+
+                .footer-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+
+        }
+
+                .creators-section {
+                        margin: 10px auto 40px auto;
+                        max-width: 900px;
+                        background: rgba(255, 255, 255, 0.02);
+                        padding: 30px;
+                        border-radius: 8px;
+                        border: 1px solid rgba(197, 168, 128, 0.15);
+
+        }
+
+                .creators-title {
+                        font-size: 12px;
+                        text-transform: uppercase;
+                        letter-spacing: 3px;
+                        color: var(--luxury-gold);
+                        margin-bottom: 20px;
+                        font-weight: 700;
+
+        }
+
+                .creators-list {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 25px;
+
+        }
+
+                .creator-card {
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: #cbd5e1;
+                        letter-spacing: 1px;
+                        padding-left: 20px;
+                        border-left: 1px solid rgba(197, 168, 128, 0.3);
+                        text-transform: uppercase;
+
+        }
+
+                    .creator-card:first-child {
+                            border-left: none;
+                            padding-left: 0;
+
+        }
+
+                .footer-text {
+                        color: #94a3b8;
+                        max-width: 600px;
+                        margin: 0 auto 35px auto;
+                        font-size: 15px;
+
+        }
+
+                .social-links {
+                        display: flex;
+                        justify-content: center;
+                        gap: 25px;
+                        margin-bottom: 40px;
+
+        }
+
+                .social-icon {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 150px;
+                        height: 45px;
+                        border-radius: 4px;
+                        border: 1px solid rgba(197, 168, 128, 0.4);
+                        color: var(--text-light);
+                        transition: all 0.3s ease;
+                        font-weight: 500;
+                        font-size: 14px;
+                        letter-spacing: 0.5px;
+                        text-decoration: none;
+
+        }
+
+                    .social-icon:hover {
+                            background-color: var(--luxury-gold);
+                            color: var(--dark-navy);
+                            border-color: var(--luxury-gold);
+                            transform: translateY(-3px);
+
+        }
+
+                .copyright {
+                        font-size: 13px;
+                        color: #64748b;
+                        border-top: 1px solid rgba(255,255,255,0.05);
+                        padding-top: 30px;
+
+        }
+
+                .content-block {
+                        margin-bottom: 40px;
+
+        }
+
+                    .content-block p {
+                            margin-bottom: 20px;
+                            color: var(--text-dark);
+                            font-size: 16px;
+
+        }
+
+                .badge-inline {
+                        background-color: var(--luxury-gold-light);
+                        color: #84623a;
+                        padding: 4px 12px;
+                        border-radius: 4px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        display: inline-block;
+                        margin-bottom: 10px;
+
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="resimmoodi/logo.png" alt="Moodi Logo" class="logo-img" />
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#hakkimizda">Hedefimiz</a></li>
+                <li><a href="#misyonumuz">Misyonumuz</a></li>
+                <li><a href="#is-kalemleri">İş Kalemleri</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-container">
+            <div class="badge">Akıllı Dijital Denge Uygulaması</div>
+            <h1>Moodi ile Dijital Dünyada Kontrolü Yeniden Elinize Alın</h1>
+            <p>Moodi, sosyal medyayı daha bilinçli, dengeli ve verimli kullanmak isteyenler için geliştirilmiş akıllı bir dijital denge uygulamasıdır. Instagram, TikTok, Twitter gibi platformlardaki algoritmaları kişisel tercihlere göre filtreleyerek brain rot yaratan içerikleri azaltır ve kullanıcıyı değer üreten içeriklerine yönlendirir. Ekran süresi kontrolüyle dijital farkındalığı artıran Moodi, süre dolduğunda meditasyonlar, zeka oyunları ve bilgilendirici podcast’lerle zihni besleyen alternatifler sunar. Bilinçli sosyal medya kullanımı ve öğrenme alışkanlıkları puanlandırılır, kullanıcılar bu puanlarla ödüller kazanır. Moodi, teknolojiyi sınırlamak yerine onu daha anlamlı hale getirerek dijital dünyada kontrolü yeniden kullanıcıya verir.</p>
+
+            <div class="image-frame image-frame-dark">
+                <img src="resimmoodi/tree.jpeg" alt="Moodi Dashboard" />
+            </div>
+        </div>
+    </div>
+
+    <section id="hakkimizda">
+        <div class="grid-2">
+            <div>
+                <div class="badge">01 . VİZYON</div>
+                <h2 style="font-size: 28px; color: var(--dark-navy); margin-bottom: 20px; font-weight:700;">PROJENİN AMACI</h2>
+                <p style="font-size: 16px; color: var(--text-dark); margin-bottom: 25px;">Sosyal medyada oluşan beyin çürümesini fark ettirerek kullanıcıların dijital alışkanlıklarını daha bilinçli ve sağlıklı hâle getirmek. Moodi, ekran süresi ve içerik türlerini filtreleyerek zihni aşırı uyarımdan korur, gerektiğinde meditasyon, oyun veya bilgi içeriklerine yönlendirerek zihni besleyen, dengeli bir dijital deneyim sunar.</p>
+
+                <div class="image-frame">
+                    <img src="resimmoodi/women.jpeg" alt="Digital Balance" />
+                </div>
+            </div>
+
+            <div style="background-color: var(--bg-white); padding: 40px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <h2 style="font-size: 24px; color: var(--dark-navy); margin-bottom: 25px; font-weight:700; border-left: 4px solid var(--primary-blue); padding-left: 15px;">ETKİLERİ</h2>
+                <ul class="luxury-list">
+                    <li><strong>Zihinsel Sağlık Odaklı Yaklaşım:</strong> Zihinsel sağlık odaklı içerik yönlendirmesi sağlar.</li>
+                    <li><strong>Dijital Detoks Teşviki:</strong> Ekran süresini sınırlayarak dijital detoksu aktif olarak teşvik etmesi.</li>
+                    <li><strong>Ödül Sistemi Mekanizması:</strong> Sağlıklı dijital alışkanlıklar için ödül sistemi (detox puanları) barındırır.</li>
+                    <li><strong>Kişiselleştirilmiş Deneyim:</strong> Kullanıcıya özel içerik sunumu gerçekleştirir.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg-alt">
+        <div class="container" style="padding: 80px 0;">
+            <div class="section-title">
+                <h2>HEDEF KİTLE</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="luxury-card">
+                    <div class="badge-inline">Segment 01</div>
+                    <h3>YOĞUN SOSYAL MEDYA KULLANICILARI</h3>
+                    <p>Gününün önemli bir kısmını dijital platformlarda geçiren, ancak bu durumdan rahatsızlık duyan herkes.</p>
+                </div>
+
+                <div class="luxury-card" style="border-top-color: var(--luxury-gold);">
+                    <div class="badge-inline">Segment 02</div>
+                    <h3>ZİHİNSEL SAĞLIĞINA ÖNEM VERENLER</h3>
+                    <p>Sosyal medyanın zihinsel etkileri konusunda bilinçli, kaygı ve dikkat dağınıklığı gibi sorunlara çözüm arayan bireyler.</p>
+                </div>
+
+                <div class="luxury-card">
+                    <div class="badge-inline">Segment 03</div>
+                    <h3>BİLİNÇLİ DİJİTAL ALIŞKANLIKLAR EDİNMEK İSTEYENLER</h3>
+                    <p>Daha dengeli ve üretken bir dijital yaşam için yeni yöntemler keşfetmeye açık olanlar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="misyonumuz">
+        <div class="mission-box">
+            <h3>2. MOODİ’NİN MİSYONU</h3>
+            <p style="font-size: 17px; color: #e2e8f0; margin-bottom: 20px; font-weight: 300;">Moodi’nin misyonu; kullanıcıların sosyal medya algoritmalarını kendi ihtiyaç ve hedeflerine göre filtreleyebildiği, ekran süresini bilinçli şekilde yönettiği ve dijital zamanını verimli içeriklerle dönüştürdüğü bir ekosistem sunmaktır. This doğrultuda Moodi:</p>
+
+            <ul class="mission-list">
+                <li>Brain rot yaratan içerikleri azaltır,</li>
+                <li>Kullanıcıyı değer üreten, bilgilendirici ve zihinsel olarak besleyici içeriklere yönlendirir,</li>
+                <li>Ekran süresi kontrolüyle dijital farkındalığı artırır,</li>
+                <li>Meditasyon, zeka oyunları ve podcast’lerle zihnselsel dengeyi destekler,</li>
+                <li>Bilinçli kullanım ve öğrenmeyi ödüllendirerek sürdürülebilir dijital alışkanlıklar oluşturur.</li>
+            </ul>
+            <div class="mission-highlight">
+                "Moodi, teknolojiyi sınırlayan değil; insan için anlamlı hale getiren bir dijital denge aracıdır."
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg-alt">
+        <div class="container" style="padding: 80px 0;">
+            <div class="grid-2">
+                <div class="image-frame">
+                    <img src="resimmoodi/medya.jpg" alt="Social Media Awareness" />
+                </div>
+                <div>
+                    <div class="badge">Yenilikçi Mimari</div>
+                    <h2 style="font-size: 26px; color: var(--dark-navy); margin-bottom: 20px; font-weight: 700;">Zihinsel İyi Oluşu Merkeze Alan Rehber</h2>
+                    <p style="font-size: 16px; color: var(--text-dark); margin-bottom: 15px;">Moodi, sosyal medyayı daha bilinçli, dengeli ve sağlıklı bir şekilde kullanmayı amaçlayan yenilikçi bir mobil uygulamadır. Kullanıcılar, tek bir açma-kapama (toggle) butonu sayesinde sosyal medya algoritmalarını kendi belirledikleri filtrelere göre aktif veya pasif hale getirebilir; böylece uygunsuz, rahatsız edici ya da gereksiz içeriklerin karşılarına çıkması azaltılır.</p>
+                    <p style="font-size: 16px; color: var(--text-dark);">Uygulama, kategori bazlı ekran süresi yönetimi ile dijital alışkanlıkları kontrol altına almayı desteklerken, aynı zamanda podcast ve okunabilir makale sayfalarıyla kullanıcıyı kaliteli ve faydalı içeriklere yönlendirir. Sade, sakin ve güven veren arayüzü; beyaz, mavi ve koyu lacivert renk paletiyle birleşerek Moodi’yi dijital dünyada zihinsel iyi oluşu merkeze alan bir rehber haline verir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="is-kalemleri">
+        <div class="section-title">
+            <h2>ZİHNI BESLEYEN İÇERİK PLATFORMU</h2>
+        </div>
+        <div style="background: linear-gradient(to right, #ffffff, var(--luxury-gold-light)); padding: 40px; border-radius: 12px; border-left: 5px solid var(--luxury-gold);">
+            <p style="font-size: 16px; color: var(--text-dark); margin-bottom: 20px; font-weight: 500;">Moodi, yalnızca sosyal medya kullanımını düzenleyen bir uygulama değil; aynı zamanda zihni besleyen bir içerik platformudur. Uygulamayı tanıttığımız yaklaşık 15 dakikalık podcast ile dijital farkındalığın önemini ele alırken, Moodi’nin içinde yer alan podcast serileriyle bilinçli sosyal medya kullanımı, dikkat yönetimi ve dijital denge konularında rehberlik sunuyoruz. Kısa, odaklı ve öğretici bölümlerle kullanıcıların ekran başında geçirdikleri zamanı daha anlamlı ve faydalı bir deneyime dönüştürmeyi hedefliyoruz.</p>
+
+            <div class="image-frame">
+                <img src="resimmoodi/podcast.jpg" alt="Moodi Podcast Setup" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg-alt">
+        <div class="container" style="padding: 80px 0;">
+            <div class="section-title">
+                <h2>3. İŞ KALEMLERİ</h2>
+            </div>
+
+            <div class="grid-4">
+                <div class="luxury-card" style="border-top-color: var(--primary-blue);">
+                    <h3 style="font-size: 18px;">Kurumsal Kimlik</h3>
+                    <p>İsim, logo, renkler, yazıtipi ve markanın içeriklerinde kullanılacak ikonların belirlenmesi ve döküman hazırlanması.</p>
+                </div>
+
+                <div class="luxury-card" style="border-top-color: var(--luxury-gold);">
+                    <h3 style="font-size: 18px;">Podcast</h3>
+                    <p>Projenin konusunu anlatan ve uygulamadan bahsedilen, sosyal medya beyin çürümesi özelinde bilgilendirici podcastlerin kaydedilmesi.</p>
+                </div>
+
+                <div class="luxury-card" style="border-top-color: var(--accent-blue);">
+                    <h3 style="font-size: 18px;">Uygulama Arayüz</h3>
+                    <p>Beyin çürümesini azaltacak uygulamamızın içeriği, demo arayüz tasarımı.</p>
+                </div>
+
+                <div class="luxury-card" style="border-top-color: var(--dark-navy);">
+                    <h3 style="font-size: 18px;">Etkinlik Tasarımı</h3>
+                    <p>Moodi sponsorluğunda sosyal medyanın etkileri hakkında düzenlenecek etkinliğin afiş, banner, bez çanta, kalem vb. tasarımları.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>ETKİNLİKLER, SOSYAL ETKİ VE YARIŞMALAR</h2>
+        </div>
+
+        <div class="content-block" style="background-color: #ffffff; padding: 35px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+            <div class="badge-inline" style="background-color: #e0f2fe; color: #0369a1;">İnteraktif Zirve</div>
+            <h3 style="font-size: 20px; color: var(--dark-navy); margin-bottom: 12px; font-weight: 600;">AKIŞI FİLTRELE, ZİHNİ BESLE SEMİNERLERİ</h3>
+            <p style="font-size: 15px; color: var(--text-dark); margin-bottom: 15px;">Moodi, dijital farkındalığı yalnızca uygulama içinde değil, gerçek hayatta da güçlendirmeyi amaçlıyor. Düzenleyeceğimiz interaktif etkinlikte; sosyal medyanın zihinsel ve duygusal etkileri, bilinçli kullanım alışkanlıkları ve Moodi uygulamasının günlük hayata nasıl verimli katkılar sunduğu uygulama eşliğinde ele alınacak. Katılımcılar, deneyimlerini paylaşabilecek, sorular sorabilecek ve Moodi’yi aktif olarak kullanarak dijital dengeyi birlikte keşfedecek. Bu etkinlik, sosyal medyayla daha sağlıklı bir ilişki kurmak isteyen herkes için ilham verici bir buluşma alanı sunuyor.</p>
+
+            <div class="image-frame">
+                <img src="resimmoodi/whater.jpeg" alt="Moodi Seminars" />
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div style="background-color: #ffffff; padding: 35px; border-radius: 8px; border: 1px solid #e2e8f0; border-top: 4px solid #10b981;">
+                <div class="badge-inline" style="background-color: #ecfdf5; color: #065f46;">THE Sürdürülebilirlik Hedefleri</div>
+                <h3 style="font-size: 19px; color: var(--dark-navy); margin-bottom: 12px; font-weight: 600;">TIMES HIGHER EDUCATION ETİKETLERİ (THE)</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Moodi, Times Higher Education Sürdürülebilirlik Hedefleri kapsamında <strong>Goal 3: Health & Wellbeing</strong> başlığıyla doğrudan ilişkilidir. Uygulama, aşırı ve bilinçsiz sosyal medya kullanımının yol açtığı dikkat dağınıklığı, zihinsel yorgunluk ve mental tükenmişliği azaltmayı hedefleyerek bireylerin psikolojik iyi oluşunu destekler. Dijital farkındalık, ekran süresi yönetimi, meditasyonlar ve zihni besleyen içerikler aracılığıyla Moodi, özellikle mental sağlık odağında sürdürülebilir ve sağlıklı dijital yaşam alışkanlıklarının geliştirilmesine katkı sağlar.</p>
+            </div>
+
+            <div style="background-color: #ffffff; padding: 35px; border-radius: 8px; border: 1px solid #e2e8f0; border-top: 4px solid var(--luxury-gold);">
+                <div class="badge-inline" style="background-color: var(--luxury-gold-light); color: var(--dark-navy);">Akademik Başarı</div>
+                <h3 style="font-size: 19px; color: var(--dark-navy); margin-bottom: 12px; font-weight: 600;">YARIŞMA KATILIMI</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Moodi projesi kapsamında, dijital farkındalık ve mental sağlık temasını merkeze alan yaklaşık 15 dakikalık bir podcast hazırlayarak <strong>Aydın Doğan Genç İletişimciler Yarışması’na</strong> katılım sağladık. Bu podcastte sosyal medyanın bireyler üzerindeki etkileri, bilinçli kullanımın önemi ve Moodi uygulamasının bu sorunlara sunduğu çözümler ele alındı. Podcast çalışmasıyla, iletişim gücünü kullanarak gençler arasında farkındalık yaratmayı ve sağlıklı dijital alışkanlıkların önemini vurgulamayı amaçladık.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="iletisim">
+        <div class="footer-container">
+            <div class="logo-area" style="max-width: 200px; margin: 0 auto 20px auto;">
+                <div class="logo-placeholder">MOODI</div>
+            </div>
+
+            <p class="footer-text">Teknolojiyi sınırlandırmıyoruz; onu sizin için daha anlamlı, zihninizi ise daha özgür hale getiriyoruz. Dijital dünyada dengenizi yeniden keşfedin.</p>
+
+            <div class="creators-section">
+                <div class="creators-title">Proje Yapımcıları</div>
+                <div class="creators-list">
+                    <div class="creator-card">Enes Cihan Güvenç</div>
+                    <div class="creator-card">Yağmur Doğan</div>
+                    <div class="creator-card">Esma Özgüler</div>
+                    <div class="creator-card">Berkay Zenginler</div>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/moodiaccount?utm_source=qr" target="_blank" class="social-icon">Instagram</a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 Moodi Ecosystem. Tüm Hakları Saklıdır. Dijital Sağlık ve İyi Oluş Rehberi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>  
